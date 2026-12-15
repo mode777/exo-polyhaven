@@ -124,10 +124,11 @@ npm test --workspace plugin
 npm run build --workspace plugin
 ```
 
-The unit suite runs in Node. It covers parsing, selection, naming, path
-validation, metadata, folder allocation, rollback and the download size guard.
-There is no browser end-to-end suite in this repository yet; when adding one,
-run it against the **deployed** Exo shell, not a local copy.
+The unit suite runs in Node/jsdom. It covers parsing, selection, naming, path
+validation, metadata, folder allocation, rollback, the download size guard and
+the detail subpage's save flow with an in-memory workspace writer. There is no
+browser end-to-end suite in this repository yet; when adding one, run it against
+the **deployed** Exo shell, not a local copy.
 
 Before pushing, also inspect `plugin/dist`: it must contain `exo-manifest.json`,
 `icon.svg`, `plugin.html`, `materials.html` and the hashed assets, and every
