@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Poly Haven Materials</title>
+  </head>
+  <body>
+    <div class="app" id="app" data-phase="booting">
+      <section class="screen browser" id="browser" aria-label="Poly Haven material browser">
+        <header class="app-header">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 7 54 19v26L32 57 10 45V19Z" fill="#d9bd8e" />
+              <path d="M32 7 54 19 32 31 10 19Z" fill="#f2e4c5" fill-opacity=".8" />
+              <path d="M32 31v26L10 45V19Z" fill="#6f5539" fill-opacity=".45" />
+              <path d="M32 31 54 19v26L32 57Z" fill="#8e6e49" fill-opacity=".38" />
+            </svg>
+            <div class="brand-copy">
+              <h1>Poly Haven</h1>
+              <p>CC0 materials</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="icon-button"
+            id="refresh"
+            title="Reload the Poly Haven catalogue"
+            aria-label="Reload the Poly Haven catalogue"
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M13.2 6.1A5.5 5.5 0 1 0 13.4 9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M13.5 2.8v3.6H9.9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </header>
+
+        <form class="filters" id="filters" role="search">
+          <label class="search-field" for="search">
+            <span class="sr-only">Search materials by name, id, tag or category</span>
+            <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <circle
+                cx="6.8"
+                cy="6.8"
+                r="4.4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+              />
+              <path
+                d="m10.2 10.2 3.4 3.4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              id="search"
+              name="q"
+              type="search"
+              placeholder="Search materials"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+          </label>
+          <div class="select-row">
+            <label class="select-field" for="category">
+              <span>Category</span>
+              <select id="category" name="category"></select>
+            </label>
+            <label class="select-field" for="sort">
+              <span>Sort</span>
+              <select id="sort" name="sort">
+                <option value="popular">Popular</option>
+                <option value="newest">Newest</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+        </form>
+
+        <p class="status" id="status" role="status" aria-live="polite">Loading materials…</p>
+
+        <div class="banner error" id="error" role="alert" hidden>
+          <span id="error-message"></span>
+          <button type="button" id="retry">Retry</button>
+        </div>
+
+        <main class="results" id="results">
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden>
+            <p id="empty-message">No materials match these filters.</p>
+            <button type="button" id="clear">Clear filters</button>
+          </div>
+          <button class="more" id="more" type="button" hidden>Load more</button>
+        </main>
+      </section>
+
+      <section
+        class="screen detail"
+        id="detail"
+        aria-label="Material download options"
+        hidden
+      >
+        <header class="detail-bar">
+          <button type="button" class="back" id="back">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M9.8 3.4 5.2 8l4.6 4.6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Materials</span>
+          </button>
+          <button
+            type="button"
+            class="icon-button small"
+            id="detail-retry"
+            title="Reload this material"
+            aria-label="Reload this material"
+            hidden
+          >
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M13.2 6.1A5.5 5.5 0 1 0 13.4 9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+              <path
+                d="M13.5 2.8v3.6H9.9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </header>
+
+        <div class="detail-scroll" id="detail-scroll">
+          <div class="detail-loading" id="detail-loading">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading material…</span>
+          </div>
+
+          <div class="banner error" id="detail-error" role="alert" hidden>
+            <span id="detail-error-message"></span>
+            <button type="button" id="detail-error-retry">Retry</button>
+          </div>
+
+          <div class="detail-body" id="detail-body" hidden>
+            <div class="hero">
+              <img id="detail-thumb" class="hero-image" alt="" />
+              <div class="hero-copy">
+                <h2 id="detail-title" tabindex="-1">Material</h2>
+                <code id="detail-id"></code>
+              </div>
+            </div>
+
+            <p class="description" id="detail-description"></p>
+            <dl class="meta" id="detail-meta"></dl>
+
+            <form class="download-form" id="download-form" novalidate>
+              <fieldset class="option-group">
+                <legend>Format</legend>
+                <div class="segments" id="format-options" role="radiogroup" aria-label="Image format"></div>
+              </fieldset>
+
+              <fieldset class="option-group">
+                <legend>Resolution</legend>
+                <div
+                  class="segments"
+                  id="resolution-options"
+                  role="radiogroup"
+                  aria-label="Texture resolution"
+                ></div>
+              </fieldset>
+
+              <fieldset class="option-group" aria-labelledby="maps-legend">
+                <div class="legend-row">
+                  <span class="group-legend" id="maps-legend">Maps</span>
+                  <div class="mini-actions">
+                    <button type="button" id="select-all">All</button>
+                    <button type="button" id="select-none">None</button>
+                  </div>
+                </div>
+                <p class="option-note" id="map-note"></p>
+                <div class="map-list" id="map-list"></div>
+              </fieldset>
+
+              <label class="destination" for="destination">
+                <span>Destination folder</span>
+                <input
+                  id="destination"
+                  name="destination"
+                  type="text"
+                  value="PolyHaven"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                />
+              </label>
+              <p class="field-note">
+                Each save creates a new folder such as <code>PolyHaven/rocky_terrain_02</code>.
+              </p>
+
+              <div class="estimate" id="estimate" aria-live="polite"></div>
+
+              <div class="download-actions">
+                <button type="submit" class="primary" id="download">Download</button>
+                <button type="button" id="cancel" hidden>Cancel</button>
+              </div>
+
+              <div class="progress" id="progress" hidden>
+                <div class="progress-bar" id="progress-bar"></div>
+              </div>
+              <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+
+              <div class="save-success" id="save-success" hidden>
+                <p>Saved to <code id="saved-path"></code></p>
+                <button type="button" id="open-metadata">Open metadata.json</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="boot-error" id="boot-error" hidden>
+      <h1>Poly Haven Materials could not start</h1>
+      <p id="boot-error-detail"></p>
+    </section>
+
+    <script type="module" src="/src/materials.ts"></script>
+  </body>
+</html>

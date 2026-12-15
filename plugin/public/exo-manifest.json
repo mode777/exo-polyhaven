@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "com.mode777.polyhaven",
+  "name": "Poly Haven Materials",
+  "version": "0.1.0",
+  "description": "Browse Poly Haven's free CC0 material textures in the Exo side bar. Choose an image format, resolution and map channels, then save the selected maps and the full Poly Haven API metadata into a new workspace folder.",
+  "publisher": {
+    "name": "Alex Klingenbeck",
+    "url": "https://github.com/mode777"
+  },
+  "homepage": "https://github.com/mode777/exo-polyhaven",
+  "license": "MIT",
+  "icon": "icon.svg",
+  "engines": {
+    "exo": ">=0.14.0"
+  },
+  "runtime": {
+    "entry": "plugin.html"
+  },
+  "permissions": ["workspace:read", "workspace:files"],
+  "contributes": {
+    "panels": [
+      {
+        "id": "materials",
+        "title": "Poly Haven",
+        "icon": "library",
+        "location": "primary",
+        "entry": "materials.html"
+      }
+    ]
+  }
+}
