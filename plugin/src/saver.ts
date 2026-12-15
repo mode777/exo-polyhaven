@@ -266,7 +266,7 @@ export async function saveMaterial(options: SaveMaterialOptions): Promise<SaveMa
     onProgress,
     fetchBytes = downloadBytes,
     now = () => new Date(),
-    pluginVersion = '0.1.0',
+    pluginVersion = '0.1.1',
   } = options
 
   const limit = Math.min(maxFileBytes, MAX_WORKSPACE_FILE_BYTES)

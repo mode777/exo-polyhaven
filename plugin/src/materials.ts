@@ -97,9 +97,13 @@ async function boot(): Promise<void> {
 }
 
 function bindEvents(): void {
-  const filtersForm = getElement<HTMLFormElement>('filters')
-  filtersForm.addEventListener('submit', (event) => {
+  searchInput.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return
     event.preventDefault()
+    if (searchTimer !== undefined) {
+      window.clearTimeout(searchTimer)
+      searchTimer = undefined
+    }
     applyFilters(true)
   })
 

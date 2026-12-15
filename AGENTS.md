@@ -109,6 +109,10 @@ file records the constraints that are easy to break accidentally.
   controls must not overflow at ~220 px.
 - A card is a `<button>` with an accessible name. Map rows are labels wrapping
   a checkbox, formatted/ resolution choices are radio inputs inside labels.
+- **No `<form>` elements.** Exo mounts the plugin frame without `allow-forms`,
+  so the browser blocks every native form submission. Use `<div>` containers,
+  `type="button"` buttons and explicit click/Enter key handlers; never rely on
+  `submit` events.
 - Use `aria-live` for status and save progress, `aria-current` for the selected
   card, and move focus to the detail heading after a load.
 - Disabled maps must say why in their title: unavailable at the chosen

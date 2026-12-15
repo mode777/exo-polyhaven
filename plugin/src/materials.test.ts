@@ -148,6 +148,7 @@ describe('Poly Haven panel', () => {
     })
     expect(document.getElementById('status')?.textContent).toBe('Showing 30 of 40 materials')
     expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(document.querySelector('form')).toBeNull()
 
     const more = document.getElementById('more') as HTMLButtonElement
     expect(more.hidden).toBe(false)
@@ -165,7 +166,7 @@ describe('Poly Haven panel', () => {
     category.dispatchEvent(new Event('change', { bubbles: true }))
     const search = document.getElementById('search') as HTMLInputElement
     search.value = 'Material 7'
-    search.dispatchEvent(new Event('search', { bubbles: true }))
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }))
     expect(document.querySelectorAll('.card[data-material-id]').length).toBe(1)
 
     ;(document.querySelector('.card[data-material-id="mat_7"]') as HTMLButtonElement).click()

@@ -187,6 +187,7 @@ describe('material detail panel', () => {
     })
 
     expect(document.getElementById('detail-title')?.textContent).toBe('Rocky Terrain 02')
+    expect(document.querySelector('form')).toBeNull()
     const formatInputs = [...document.querySelectorAll<HTMLInputElement>('#format-options input')]
     expect(formatInputs.map((input) => input.value)).toEqual(['jpg', 'png'])
     expect(formatInputs.find((input) => input.checked)?.value).toBe('jpg')
@@ -217,17 +218,13 @@ describe('material detail panel', () => {
     const destination = document.getElementById('destination') as HTMLInputElement
     const status = document.getElementById('save-status') as HTMLElement
     destination.value = '../escape'
-    document
-      .getElementById('download-form')
-      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+    download.click()
     await flushUi()
     expect(status.classList.contains('is-error')).toBe(true)
     expect(client.dirs.has('/PolyHaven/rocky_terrain_02')).toBe(false)
 
     destination.value = 'PolyHaven'
-    document
-      .getElementById('download-form')
-      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+    download.click()
 
     await vi.waitFor(() => {
       expect(document.getElementById('save-success')?.hidden).toBe(false)
@@ -251,9 +248,9 @@ describe('material detail panel', () => {
     })
 
     // A second download must create a numbered folder instead of overwriting.
-    document
-      .getElementById('download-form')
-      ?.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+    destination.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }),
+    )
     await vi.waitFor(() => {
       expect(document.getElementById('saved-path')?.textContent).toBe(
         '/PolyHaven/rocky_terrain_02-2',

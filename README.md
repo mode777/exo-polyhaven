@@ -94,7 +94,7 @@ set.
   "generator": {
     "name": "Poly Haven Materials",
     "pluginId": "com.mode777.polyhaven",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "savedAt": "2026-12-15T00:00:00.000Z",
   "source": {

@@ -48,7 +48,7 @@
           </button>
         </header>
 
-        <form class="filters" id="filters" role="search">
+        <div class="filters" id="filters" role="search">
           <label class="search-field" for="search">
             <span class="sr-only">Search materials by name, id, tag or category</span>
             <svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true">
@@ -92,7 +92,7 @@
               </select>
             </label>
           </div>
-        </form>
+        </div>
 
         <p class="status" id="status" role="status" aria-live="polite">Loading materials…</p>
 
@@ -182,7 +182,7 @@
             <p class="description" id="detail-description"></p>
             <dl class="meta" id="detail-meta"></dl>
 
-            <form class="download-form" id="download-form" novalidate>
+            <div class="download-form" id="download-form">
               <fieldset class="option-group">
                 <legend>Format</legend>
                 <div class="segments" id="format-options" role="radiogroup" aria-label="Image format"></div>
@@ -229,7 +229,7 @@
               <div class="estimate" id="estimate" aria-live="polite"></div>
 
               <div class="download-actions">
-                <button type="submit" class="primary" id="download">Download</button>
+                <button type="button" class="primary" id="download">Download</button>
                 <button type="button" id="cancel" hidden>Cancel</button>
               </div>
 
@@ -242,7 +242,7 @@
                 <p>Saved to <code id="saved-path"></code></p>
                 <button type="button" id="open-metadata">Open metadata.json</button>
               </div>
-            </form>
+            </div>
           </div>
         </div>
       </section>

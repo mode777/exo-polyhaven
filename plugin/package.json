@@ -1,6 +1,6 @@
 {
   "name": "exo-polyhaven-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Poly Haven material browser panel for the Exo editor",

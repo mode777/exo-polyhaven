@@ -79,7 +79,7 @@ export class MaterialDetail {
   private readonly idLine = getElement<HTMLElement>('detail-id')
   private readonly description = getElement<HTMLElement>('detail-description')
   private readonly meta = getElement<HTMLElement>('detail-meta')
-  private readonly form = getElement<HTMLFormElement>('download-form')
+  private readonly form = getElement<HTMLElement>('download-form')
   private readonly formatOptions = getElement<HTMLElement>('format-options')
   private readonly resolutionOptions = getElement<HTMLElement>('resolution-options')
   private readonly mapList = getElement<HTMLElement>('map-list')
@@ -245,7 +245,14 @@ export class MaterialDetail {
       if (this.current) void this.load(this.current)
     })
 
-    this.form.addEventListener('submit', (event) => {
+    // The plugin frame is sandboxed without allow-forms, so native form
+    // submission is blocked. Buttons and explicit Enter handling do the work.
+    this.downloadButton.addEventListener('click', () => {
+      void this.submit()
+    })
+
+    this.destination.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter') return
       event.preventDefault()
       void this.submit()
     })
