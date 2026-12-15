@@ -220,9 +220,11 @@ sdk/                          vendored @exo/plugin-sdk 1.12.0 (unmodified)
   `cdn.polyhaven.com`. Requests omit credentials and the referrer.
 - Nothing is sent to a server owned by this project. There is no account, no
   analytics and no proxy.
-- Destination-folder preference is kept in the plugin origin's `localStorage`
-  when available. It is best-effort: a same-origin development copy runs in an
-  opaque sandbox and silently loses it.
+- Destination-folder preference is attempted in the plugin origin's
+  `localStorage` when available. It is best-effort: because the deployed plugin
+  shares `mode777.github.io` with the shell, Exo runs it in an opaque sandbox
+  without storage, so the preference can reset between sessions. During
+  localhost development the plugin is cross-origin and can keep it.
 - The plugin source is MIT licensed. Poly Haven's API terms and CC0 terms apply
   to the catalogue and assets.
 

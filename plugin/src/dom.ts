@@ -40,7 +40,8 @@ export function storeDestination(value: string): void {
   try {
     window.localStorage.setItem(DESTINATION_STORAGE_KEY, value)
   } catch {
-    // The deployed plugin is cross-origin and may keep storage; a same-origin
-    // development copy runs with an opaque origin and silently loses it.
+    // The deployed Pages plugin shares the shell origin, so Exo runs it in an
+    // opaque sandbox without storage. Localhost development is cross-origin and
+    // can keep the preference. Either way, persistence is optional.
   }
 }

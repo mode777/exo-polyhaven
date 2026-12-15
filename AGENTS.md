@@ -62,10 +62,12 @@ file records the constraints that are easy to break accidentally.
   with `shell/init.theme`. Use the semantic `--exo-*` tokens. Do not add a
   second palette, raw component colours or `prefers-color-scheme` overrides
   after the handshake. Honour `prefers-reduced-motion`.
-- **Storage is best-effort.** The deployed plugin is cross-origin and may use
-  its own `localStorage`; a same-origin development copy runs in an opaque
-  sandbox. Every storage access is wrapped and failure is ignored. Never make a
-  save or a filter depend on persisted state.
+- **Storage is best-effort.** The deployed plugin is served from
+  `mode777.github.io/exo-polyhaven`, the same origin as the shell, so Exo runs
+  it with an opaque sandbox and no `localStorage`, IndexedDB or cookies. A
+  localhost development copy is cross-origin and may have storage. Every storage
+  access is wrapped and failure is ignored. Never make a save or a filter depend
+  on persisted state.
 - **No shell DOM.** The panel runs in its own iframe and owns only its document.
   Never reach for a parent node or a workspace handle.
 - **No asset redistribution.** Link to Poly Haven's CDN; do not vendor, mirror or
