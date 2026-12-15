@@ -172,10 +172,12 @@ npm run build --workspace plugin
 
 The test suite covers the file-map parser, format/resolution discovery,
 selection pruning, safe file and folder names, destination validation, the
-metadata document, folder allocation, rollback, the download size guard, and a
+metadata document, folder allocation, rollback, the download size guard, a
 jsdom mount of the detail subpage covering option rendering, selection,
-destination rejection, saving, opening `metadata.json` and numbered folders.
-Tests run in Node/jsdom and do not need a browser.
+destination rejection, saving, opening `metadata.json` and numbered folders, and
+a jsdom panel flow covering catalogue paging, category/search filters, opening
+the detail subpage and returning with Escape. Tests run in Node/jsdom and do not
+need a browser.
 
 ## Deployment
 
